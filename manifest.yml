@@ -31,19 +31,19 @@ modules:
       title: ClearApprove Sign-Off
   trigger:
     - key: clearapprove-page-updated
-      function: clearapprove-page-updated-fn
+      function: ca-page-updated-fn
       events:
         - avi:confluence:updated:page
   scheduledTrigger:
     - key: clearapprove-daily-expiry
-      function: clearapprove-daily-expiry-fn
+      function: ca-daily-expiry-fn
       interval: day
   function:
     - key: clearapprove-resolver
       handler: index.handler
-    - key: clearapprove-page-updated-fn
+    - key: ca-page-updated-fn
       handler: index.onPageUpdated
-    - key: clearapprove-daily-expiry-fn
+    - key: ca-daily-expiry-fn
       handler: index.onDailyExpiryCheck
 resources:
   - key: global-settings-ui
@@ -59,10 +59,11 @@ permissions:
     - read:page:confluence
     - read:space:confluence
     - read:confluence-user
+    - read:confluence-content.summary
     - storage:app
 app:
   licensing:
     enabled: true
   runtime:
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/96203b25-d951-4d34-8544-eac90376f079
