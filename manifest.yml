@@ -1,0 +1,68 @@
+modules:
+  confluence:globalSettings:
+    - key: clearapprove-global-settings
+      resource: global-settings-ui
+      render: native
+      resolver:
+        function: clearapprove-resolver
+      title: ClearApprove
+  confluence:spaceSettings:
+    - key: clearapprove-space-settings
+      resource: space-settings-ui
+      render: native
+      resolver:
+        function: clearapprove-resolver
+      title: ClearApprove
+      route: clearapprove-space
+  confluence:contentBylineItem:
+    - key: clearapprove-page-byline
+      resource: page-byline-ui
+      render: native
+      resolver:
+        function: clearapprove-resolver
+      title: ClearApprove
+      tooltip: View approval status, approve or reject, and confirm reading
+  confluence:contentAction:
+    - key: clearapprove-page-action
+      resource: page-action-ui
+      render: native
+      resolver:
+        function: clearapprove-resolver
+      title: ClearApprove Sign-Off
+  trigger:
+    - key: clearapprove-page-updated
+      function: clearapprove-page-updated-fn
+      events:
+        - avi:confluence:updated:page
+  scheduledTrigger:
+    - key: clearapprove-daily-expiry
+      function: clearapprove-daily-expiry-fn
+      interval: day
+  function:
+    - key: clearapprove-resolver
+      handler: index.handler
+    - key: clearapprove-page-updated-fn
+      handler: index.onPageUpdated
+    - key: clearapprove-daily-expiry-fn
+      handler: index.onDailyExpiryCheck
+resources:
+  - key: global-settings-ui
+    path: src/frontend/globalSettings.tsx
+  - key: space-settings-ui
+    path: src/frontend/spaceSettings.tsx
+  - key: page-byline-ui
+    path: src/frontend/pageByline.tsx
+  - key: page-action-ui
+    path: src/frontend/pageAction.tsx
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:space:confluence
+    - read:confluence-user
+    - storage:app
+app:
+  licensing:
+    enabled: true
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

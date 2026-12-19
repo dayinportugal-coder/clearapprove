@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; Data Residency — ClearApprove for Confluence Cloud</title>
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearapprove/security.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CA</span>
+      <span>ClearApprove</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Confluence Cloud</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Overview</a>
+      <a href="docs.html">Documentation</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container narrow">
+  <h1>Security &amp; Data Residency</h1>
+  <div class="callout">
+    <strong>100% Runs on Atlassian (Forge):</strong> ClearApprove executes exclusively inside Atlassian's Forge serverless runtime and stores all workflow configuration, approval records, read confirmations, and audit logs in Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>). There are zero external servers, zero third-party databases, and zero outbound network calls.
+  </div>
+
+  <h2>Architecture &amp; Zero Data Egress</h2>
+  <ul>
+    <li><strong>No external compute:</strong> All backend resolvers, event triggers, and daily expiry checks run on Atlassian Forge (<code>nodejs24.x</code>).</li>
+    <li><strong>No external storage:</strong> All app data remains inside your Atlassian Cloud tenant's Forge storage boundary.</li>
+    <li><strong>Data residency:</strong> Automatically inherits Atlassian Forge data residency guarantees for your Confluence Cloud site.</li>
+    <li><strong>No external analytics or trackers:</strong> ClearApprove sends zero telemetry, cookies, or usage payloads to external endpoints.</li>
+  </ul>
+
+  <h2>Least-Privilege Permissions</h2>
+  <table>
+    <thead>
+      <tr><th>Forge Scope</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>read:page:confluence</code></td><td>Read page title, space, and current version number for approval tracking.</td></tr>
+      <tr><td><code>read:space:confluence</code></td><td>List Confluence spaces for one-click multi-space workflow assignment.</td></tr>
+      <tr><td><code>read:confluence-user</code></td><td>Identify the acting user (accountId &amp; displayName) for approval decisions and audit entries.</td></tr>
+      <tr><td><code>storage:app</code></td><td>Store workflow templates, space assignments, approval records, and immutable audit logs in Forge KVS.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Vulnerability Disclosure</h2>
+  <p>To report a security issue, email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> with details of the finding. We respond in writing within 2 business days.</p>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>ClearApprove for Confluence Cloud &middot; Published by <strong>Pedro Carvalho</strong> &middot; 100% Runs on Atlassian</div>
+    <div class="footer-links">
+      <a href="docs.html">Docs</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

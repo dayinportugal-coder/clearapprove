@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — ClearApprove for Confluence Cloud</title>
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearapprove/docs.html">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">CA</span>
+      <span>ClearApprove</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">for Confluence Cloud</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Overview</a>
+      <a href="docs.html" aria-current="page">Documentation</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container narrow">
+  <h1>Documentation</h1>
+  <p class="lead">Set up global document approvals across Confluence Cloud in under 3 minutes — no JSON required.</p>
+
+  <h2>1. Quick Start</h2>
+  <ol>
+    <li>Install <strong>ClearApprove</strong> from the Atlassian Marketplace into your Confluence Cloud site.</li>
+    <li>Open <strong>Confluence Settings &rarr; ClearApprove</strong>. Three ready-to-use templates are preloaded: <em>ISO 27001 / SOC 2 Policy Approval</em>, <em>Standard Operating Procedure (SOP)</em>, and <em>Lightweight Team Sign-Off</em>.</li>
+    <li>Go to the <strong>Multi-Space Assignment</strong> tab and click <strong>Assign to All Spaces</strong> (or choose specific spaces).</li>
+    <li>Open any Confluence page and click <strong>ClearApprove</strong> in the page byline or the <code>•••</code> page action menu to submit for review, approve, reject, or confirm reading.</li>
+  </ol>
+
+  <h2>2. Visual Workflow Builder (Zero-JSON)</h2>
+  <p>Under <strong>Visual Workflow Builder</strong>, Confluence admins can create or edit workflow templates using simple form controls:</p>
+  <ul>
+    <li><strong>Approval Stages:</strong> Add one or more sequential stages (e.g., Peer Review &rarr; Compliance Sign-Off) and set the minimum number of approvals required per stage.</li>
+    <li><strong>Auto-Reset on Page Edit:</strong> When enabled, editing an approved page automatically transitions its status to <code>OUTDATED</code> while preserving the previously approved version number in the audit trail.</li>
+    <li><strong>Review / Expiry Cycle:</strong> Choose 90, 180, or 365 days (or no expiry). ClearApprove's daily Forge scheduled trigger automatically flags expired pages as <code>OUTDATED</code>.</li>
+    <li><strong>Read Confirmations:</strong> Track which users confirmed reading the current version of a policy or SOP.</li>
+  </ul>
+
+  <h2>3. Space-Level Overrides</h2>
+  <p>Space administrators can open <strong>Space Settings &rarr; ClearApprove</strong> to inspect the active workflow, view tracked pages in that space, or override the global default workflow for that space.</p>
+
+  <h2>4. Compliance Dashboard &amp; Audit Export</h2>
+  <p>In <strong>Confluence Settings &rarr; ClearApprove</strong>:</p>
+  <ul>
+    <li><strong>Compliance Dashboard:</strong> Live totals for Approved, In Review, Outdated/Expired, Rejected, Expiring within 30 days, and Read Confirmations across all spaces.</li>
+    <li><strong>Audit Log &amp; Export:</strong> Generate an Audit Log CSV, a Compliance Report CSV, or a structured ISO 27001 / SOC 2 JSON bundle in one click.</li>
+  </ul>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>ClearApprove for Confluence Cloud &middot; Published by <strong>Pedro Carvalho</strong> &middot; 100% Runs on Atlassian</div>
+    <div class="footer-links">
+      <a href="docs.html">Docs</a>
+      <a href="security.html">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
