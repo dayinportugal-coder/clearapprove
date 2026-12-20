@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confluence Cloud ISO 27001 & SOC 2 Document Approvals & Audit Trail — ClearApprove</title>
+  <meta name="description" content="Pass ISO 27001 and SOC 2 document control audits in Confluence Cloud with versioned approval history, read confirmations, auto-reset on edit, and zero external data egress." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearapprove/guides/confluence-iso-27001-audit-trail.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Confluence Cloud ISO 27001 & SOC 2 Document Approvals & Audit Trail — ClearApprove" />
+  <meta property="og:description" content="Pass ISO 27001 and SOC 2 document control audits in Confluence Cloud with versioned approval history, read confirmations, auto-reset on edit, and zero external data egress." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearapprove/guides/confluence-iso-27001-audit-trail.html" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Confluence Cloud ISO 27001 & SOC 2 Document Control: Read Confirmations & Audit Trails","description":"Pass ISO 27001 and SOC 2 document control audits in Confluence Cloud with versioned approval history, read confirmations, auto-reset on edit, and zero external data egress.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearapprove/guides/confluence-iso-27001-audit-trail.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does ClearApprove store Confluence policy data on external servers?","acceptedAnswer":{"@type":"Answer","text":"No. ClearApprove is 100% Runs on Atlassian (Forge-native) with zero external servers and zero data egress."}},{"@type":"Question","name":"Can we deploy one ISO 27001 approval workflow across multiple Confluence spaces?","acceptedAnswer":{"@type":"Answer","text":"Yes. Global admins can assign a workflow template across all spaces or a selected subset in one click, while space admins can still inspect or override workflows per space."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearApprove","item":"https://dayinportugal-coder.github.io/clearapprove/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearapprove/guides/"},{"@type":"ListItem","position":3,"name":"Confluence Cloud ISO 27001 & SOC 2 Document Control: Read Confirmations & Audit Trails","item":"https://dayinportugal-coder.github.io/clearapprove/guides/confluence-iso-27001-audit-trail.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CA</span>
+      <span>ClearApprove</span>
+      <span class="brand-sub">for Confluence Cloud</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../docs.html">Documentation</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../security.html">Security</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearApprove</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">Compliance & Audit Guide</span>
+  <h1>Confluence Cloud ISO 27001 & SOC 2 Document Control: Read Confirmations & Audit Trails</h1>
+  <p class="lead">Auditors don't just ask whether you have a security policy in Confluence — they ask who approved the exact current version, when it was last reviewed, and who confirmed reading it.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearApprove for Confluence Cloud &middot; 100% Runs on Atlassian</div>
+
+  
+  <h2>What ISO 27001 &amp; SOC 2 auditors actually check in Confluence</h2>
+  <p>During ISO 27001 (Clause 7.5 Documented Information) and SOC 2 Type II audits, compliance leads are routinely asked to produce evidence for four controls:</p>
+  <ol>
+    <li><strong>Formal review &amp; approval:</strong> Proof that policies moved through defined stages (<code>Draft &rarr; In Review &rarr; Approved</code>) with named approvers and timestamps.</li>
+    <li><strong>Change control:</strong> Proof that silent edits do not masquerade as approved policy — edited documents must automatically flag as <code>OUTDATED</code> until re-approved.</li>
+    <li><strong>Employee acknowledgment:</strong> Recorded read confirmations showing staff acknowledged the latest policy revision.</li>
+    <li><strong>Data boundary assurance:</strong> Confirmation that internal security policies are not mirrored to third-party vendor servers outside Atlassian Cloud.</li>
+  </ol>
+
+  <figure class="screenshot">
+    <img src="../assets/highlight-3-compliance-audit.png" alt="ClearApprove Confluence Cloud compliance audit log and export view" loading="lazy" />
+    <figcaption>ClearApprove tracks versioned approvals, statuses, and read confirmations inside Atlassian Forge storage with audit-ready exports.</figcaption>
+  </figure>
+
+  <h2>Why 100% Runs on Atlassian matters for InfoSec reviews</h2>
+  <p>ClearApprove is built natively on <strong>Atlassian Forge</strong> with zero external servers and zero data egress. Every workflow state, approval decision, and read confirmation stays inside your Atlassian Cloud boundary — eliminating third-party subprocessor questionnaires during procurement and audit prep.</p>
+
+  <h2>Related guide</h2>
+  <ul>
+    <li><a href="./confluence-approval-workflow.html">Confluence Cloud Approval Workflows Without JSON Editing or Enterprise Bloat</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>Does ClearApprove store Confluence policy data on external servers?</h3><p>No. ClearApprove is 100% Runs on Atlassian (Forge-native) with zero external servers and zero data egress.</p></div>
+  <div class="faq-item"><h3>Can we deploy one ISO 27001 approval workflow across multiple Confluence spaces?</h3><p>Yes. Global admins can assign a workflow template across all spaces or a selected subset in one click, while space admins can still inspect or override workflows per space.</p></div>
+
+  <div class="cta-box">
+    <h2>About ClearApprove for Confluence Cloud</h2>
+    <p>ClearApprove is built 100% on Atlassian Forge (<strong>Runs on Atlassian</strong>) with zero external servers and zero data egress. Currently submitted for Atlassian Marketplace review &mdash; email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> for release notification or technical documentation questions.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="../docs.html">Read full documentation</a>
+      <a class="btn btn-secondary" href="../security.html">Security &amp; data residency</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../docs.html">Documentation</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../security.html">Security</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/">ClearSubitems (monday.com)</a> &middot; <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot; <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira & JSM)</a> &middot; <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho Apps &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
