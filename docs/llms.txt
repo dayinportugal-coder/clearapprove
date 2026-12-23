@@ -1,0 +1,37 @@
+# ClearApprove for Confluence Cloud
+
+> Zero-JSON visual document approval workflows and immutable ISO 27001 / SOC 2 compliance audit trails natively inside Confluence Cloud on Atlassian Forge.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Confluence Cloud
+- **Website:** https://dayinportugal-coder.github.io/clearapprove/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Visual multi-stage approval workflow builder — zero JSON or code required.
+- Inline Confluence page approval banner with one-click Approve / Request Changes actions.
+- Immutable compliance audit trail ready for ISO 27001 and SOC 2 reviews.
+- Automatic re-approval triggers when approved pages are edited.
+- 100% Atlassian Forge native — no external servers or third-party databases.
+
+## Pages & Documentation
+- [Confluence Document Approval App — Lightweight Comala Alternative (Runs on Atlassian) | ClearApprove](https://dayinportugal-coder.github.io/clearapprove/confluence-document-approval-alternative.html): Compare ClearApprove vs heavier legacy Confluence approval suites. Zero-JSON visual workflows, one-click multi-space assignment, read confirmations, and ISO 27001 / SOC 2 audit logs — 100% Runs on Atlassian.
+- [Documentation — ClearApprove for Confluence Cloud](https://dayinportugal-coder.github.io/clearapprove/docs.html): Zero-JSON visual document approval workflows and immutable ISO 27001 / SOC 2 compliance audit trails natively inside Confluence Cloud on Atlassian Forge.
+- [Confluence Cloud Approval Workflow (Zero-JSON Visual Builder) — ClearApprove](https://dayinportugal-coder.github.io/clearapprove/guides/confluence-approval-workflow.html): Set up multi-stage Confluence Cloud document approval workflows (Draft -> In Review -> Approved / Rejected / Outdated) in under 60 seconds without JSON markup.
+- [Confluence Cloud ISO 27001 & SOC 2 Document Approvals & Audit Trail — ClearApprove](https://dayinportugal-coder.github.io/clearapprove/guides/confluence-iso-27001-audit-trail.html): Pass ISO 27001 and SOC 2 document control audits in Confluence Cloud with versioned approval history, read confirmations, auto-reset on edit, and zero external data egress.
+- [ClearApprove Guides — Confluence Cloud](https://dayinportugal-coder.github.io/clearapprove/guides/): Practical Confluence Cloud guides for ClearApprove: Confluence Cloud Approval Workflows and ISO 27001 & SOC 2 Audit Trails.
+- [ClearApprove — Confluence Cloud Document Approvals](https://dayinportugal-coder.github.io/clearapprove/): Visual multi-stage document approvals, auto-reset on edit, read confirmations, and ISO 27001 / SOC 2 audit trails for Confluence Cloud. Runs on Atlassian.
+- [Jira Approval Audit Trail & Compliance Guide](https://dayinportugal-coder.github.io/clearapprove/jira-approval-audit-trail-guide.html): Fix approval audit trail gaps in Jira Software for ISO 27001 and SOC 2 audits, and export tamper-evident document sign-offs from Confluence.
+- [Jira Approval Workflow Without JSM: Setup Guide](https://dayinportugal-coder.github.io/clearapprove/jira-approval-workflow-without-jsm.html): Set up approvals in Jira Software without paying for Jira Service Management, plus how to govern linked Confluence specs and SOPs cleanly.
+- [Privacy Policy — ClearApprove for Confluence Cloud](https://dayinportugal-coder.github.io/clearapprove/privacy.html): Zero-JSON visual document approval workflows and immutable ISO 27001 / SOC 2 compliance audit trails natively inside Confluence Cloud on Atlassian Forge.
+- [Security & Data Residency — ClearApprove for Confluence Cloud](https://dayinportugal-coder.github.io/clearapprove/security.html): Zero-JSON visual document approval workflows and immutable ISO 27001 / SOC 2 compliance audit trails natively inside Confluence Cloud on Atlassian Forge.
+- [Support — ClearApprove for Confluence Cloud](https://dayinportugal-coder.github.io/clearapprove/support.html): Zero-JSON visual document approval workflows and immutable ISO 27001 / SOC 2 compliance audit trails natively inside Confluence Cloud on Atlassian Forge.
+- [Terms of Service — ClearApprove for Confluence Cloud](https://dayinportugal-coder.github.io/clearapprove/terms.html): Zero-JSON visual document approval workflows and immutable ISO 27001 / SOC 2 compliance audit trails natively inside Confluence Cloud on Atlassian Forge.
+
+## Frequently Asked Questions
+- **Do I need to write JSON or scripts to configure ClearApprove?** No. ClearApprove provides a visual workflow builder where space admins define approval stages, reviewers, and expiry rules in clicks.
+- **Is ClearApprove suitable for ISO 27001 and SOC 2 audits?** Yes. Every approval decision, reviewer identity, page version, and timestamp is recorded in an immutable audit log inside Confluence Cloud.
+- **Where is my Confluence approval data stored?** All workflow definitions and audit records stay inside Atlassian Forge storage — nothing is sent to external servers.
