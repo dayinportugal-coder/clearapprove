@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confluence Document Approval Template (SOP & Policy)</title>
+  <meta name="description" content="Ready-to-use Confluence Cloud approval template for SOPs, policies, and specs: approver roles, review cadence, audit log fields, and setup steps." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearapprove/confluence-document-approval-template.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#0c66e4" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ClearApprove for Confluence Cloud" />
+  <meta property="og:title" content="Confluence Document Approval Template (SOP & Policy)" />
+  <meta property="og:description" content="Ready-to-use Confluence Cloud approval template for SOPs, policies, and specs: approver roles, review cadence, audit log fields, and setup steps." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearapprove/confluence-document-approval-template.html" />
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearapprove/assets/highlight-1-workflow-builder.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Confluence Document Approval Template (SOP & Policy)" />
+  <meta name="twitter:description" content="Ready-to-use Confluence Cloud approval template for SOPs, policies, and specs: approver roles, review cadence, audit log fields, and setup steps." />
+  <meta name="twitter:image" content="https://dayinportugal-coder.github.io/clearapprove/assets/highlight-1-workflow-builder.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230c66e4%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ECA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Confluence Cloud Document Approval Template for SOPs, Policies & Specs","description":"Ready-to-use Confluence Cloud approval template for SOPs, policies, and specs: approver roles, review cadence, audit log fields, and setup steps.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearapprove/confluence-document-approval-template.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to enforce a Confluence Cloud document approval template","description":"Ready-to-use Confluence Cloud approval template for SOPs, policies, and specs: approver roles, review cadence, audit log fields, and setup steps.","step":[{"@type":"HowToStep","position":1,"name":"Add a standard Document Control header to your Confluence template","text":"Include Document ID, Owner, Approver Roles, Review Cadence, and Effective Version at the top of every SOP or policy page."},{"@type":"HowToStep","position":2,"name":"Configure a multi-stage workflow without JSON","text":"Map Draft, In Review, Approved, Rejected, and Outdated states in ClearApprove's visual workflow builder."},{"@type":"HowToStep","position":3,"name":"Turn on auto-reset on edit and scheduled expiry","text":"Automatically invalidate approval when a page is edited and set 90, 180, or 365-day review cycles."},{"@type":"HowToStep","position":4,"name":"Enable read confirmations and export audit logs","text":"Collect versioned employee read acknowledgements and export immutable CSV or JSON audit trails for ISO 27001 or SOC 2 reviews."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why isn't a manual Confluence table enough for ISO 27001 or SOC 2 document approval?","acceptedAnswer":{"@type":"Answer","text":"Anyone with edit access can type a name and date into a manual table, and editing the page afterward does not invalidate the old sign-off. Auditors expect an immutable log tied to the exact Confluence page version and UTC timestamp."}},{"@type":"Question","name":"What happens when someone edits an already-approved Confluence page?","acceptedAnswer":{"@type":"Answer","text":"With ClearApprove's auto-reset on edit rule enabled, any post-approval edit automatically moves the page out of Approved status and triggers a fresh review cycle."}},{"@type":"Question","name":"Do I need to write JSON or markup to configure approval workflows in ClearApprove?","acceptedAnswer":{"@type":"Answer","text":"No. ClearApprove uses a zero-JSON visual workflow builder directly inside Confluence Cloud, so space admins can assign workflows across spaces in under a minute."}},{"@type":"Question","name":"Can ClearApprove track whether employees actually read an approved policy?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClearApprove includes versioned read confirmations so you can prove which users acknowledged the latest approved version of a policy or SOP."}},{"@type":"Question","name":"Where are ClearApprove's approval records stored?","acceptedAnswer":{"@type":"Answer","text":"All workflow states, read confirmations, and audit logs stay 100% inside Atlassian Cloud using Forge storage—zero external servers and zero data egress. ClearApprove is €0 (free) up to 10 users with a 30-day free trial."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearApprove","item":"https://dayinportugal-coder.github.io/clearapprove/"},{"@type":"ListItem","position":3,"name":"Confluence Cloud Document Approval Template for SOPs, Policies & Specs","item":"https://dayinportugal-coder.github.io/clearapprove/confluence-document-approval-template.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">CA</span>
+        <span>ClearApprove</span>
+        <span class="brand-sub">/ Confluence Cloud Approvals</span>
+      </a>
+      <nav class="site-nav" aria-label="ClearApprove navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">ClearApprove</a> &rsaquo;
+      <span>Document Approval Template</span>
+    </nav>
+
+    <p class="eyebrow">Confluence Cloud Template & How-To</p>
+    <h1>Confluence Cloud Document Approval Template for SOPs, Policies & Specs</h1>
+    <p class="lead">Confluence makes it easy to draft SOPs, security policies, and engineering specs—but without a clear approval header, named reviewers, and a versioned audit log, nobody knows which page version is actually approved. Copy this ready-to-use template and turn it into an automated Confluence Cloud workflow.</p>
+    <p class="meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian Forge</p>
+
+    <h2>Copy-Paste Confluence Document Control &amp; Approval Template</h2>
+    <p>Add this block to the top of your Confluence Cloud SOP, policy, or technical specification templates. Pair it with an inline workflow banner so the approval state is enforced rather than hand-typed.</p>
+    <pre><code># [Document Title — e.g., Incident Response SOP]
+
+## Document Control Header
+| Field | Value |
+| :--- | :--- |
+| **Document ID** | SOP-SEC-014 |
+| **Document Owner** | [Name / Role] |
+| **Workflow State** | Draft / In Review / Approved / Rejected / Outdated |
+| **Stage 1 Reviewer (Technical)** | [Engineering or Operations Lead] |
+| **Stage 2 Approver (Final)** | [Security, Legal, or Department Head] |
+| **Review Cadence** | Every 180 days (90 / 180 / 365 days) |
+| **Read Confirmation Required** | Yes — All Engineering &amp; Support Staff |
+| **Approved Page Version** | [Auto-recorded on sign-off] |
+
+## 1. Purpose &amp; Scope
+State who must follow this document, which systems or processes it covers, and what is explicitly out of scope.
+
+## 2. Procedure / Policy Rules
+Write numbered, testable steps or rules. Avoid vague phrases like "as soon as possible"—use exact timeframes and named roles.
+
+## 3. Exceptions &amp; Escalation
+Define who can grant a temporary exception, how long it lasts, and where it is logged.
+
+## 4. Revision Summary
+- **v1.0 (YYYY-MM-DD):** Initial release approved by [Role].
+- **v1.1 (YYYY-MM-DD):** Updated escalation SLA and backup reviewer list.</code></pre>
+
+    <h2>Recommended Approver Roles &amp; Review Cadence by Document Type</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Document Type</th>
+            <th>Stage 1 Reviewer</th>
+            <th>Final Approver</th>
+            <th>Review Expiry</th>
+            <th>Read Confirmation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Information Security Policy (ISO 27001 / SOC 2)</strong></td>
+            <td>Security Lead</td>
+            <td>CTO / Compliance Owner</td>
+            <td>365 days</td>
+            <td>Mandatory (all staff)</td>
+          </tr>
+          <tr>
+            <td><strong>Operational Runbook / SOP</strong></td>
+            <td>Senior Engineer / Ops Peer</td>
+            <td>Team Lead</td>
+            <td>180 days</td>
+            <td>Mandatory (on-call team)</td>
+          </tr>
+          <tr>
+            <td><strong>Product / Architecture Spec (RFC)</strong></td>
+            <td>Tech Lead</td>
+            <td>Product + Engineering Lead</td>
+            <td>90 days (or on ship)</td>
+            <td>Optional</td>
+          </tr>
+          <tr>
+            <td><strong>HR &amp; Onboarding Handbook</strong></td>
+            <td>People Ops</td>
+            <td>Operations / Legal</td>
+            <td>365 days</td>
+            <td>Mandatory (new hires + annual)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Audit Log Fields Compliance Reviewers Expect</h2>
+    <p>When an external auditor samples a Confluence policy, they verify six fields. Manual page comments rarely capture all six cleanly:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Audit Field</th>
+            <th>Why Auditors Check It</th>
+            <th>How ClearApprove Captures It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Actor Identity</strong></td>
+            <td>Proves the named approver—not the author—signed off</td>
+            <td>Recorded from authenticated Confluence Cloud account</td>
+          </tr>
+          <tr>
+            <td><strong>Action &amp; Decision</strong></td>
+            <td>Distinguishes Approved vs. Requested Changes vs. Reset</td>
+            <td>Immutable state transition event</td>
+          </tr>
+          <tr>
+            <td><strong>Exact Page Version</strong></td>
+            <td>Confirms the approved text matches what staff see today</td>
+            <td>Locked to Confluence page version number</td>
+          </tr>
+          <tr>
+            <td><strong>UTC Timestamp</strong></td>
+            <td>Proves approval happened before the audit window closed</td>
+            <td>Automatic ISO-8601 UTC timestamp</td>
+          </tr>
+          <tr>
+            <td><strong>Reviewer Comment</strong></td>
+            <td>Documents conditions or rationale behind sign-off</td>
+            <td>Stored alongside the approval action</td>
+          </tr>
+          <tr>
+            <td><strong>Read Acknowledgements</strong></td>
+            <td>Proves staff saw the current policy version</td>
+            <td>Versioned read confirmation log, exportable as CSV/JSON</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Edge Cases to Plan Before Rollout</h2>
+    <ul>
+      <li><strong>Typo fixes after approval:</strong> Decide whether minor edits require re-approval. For ISO 27001 and SOC 2 policies, keep auto-reset on edit turned on so no unreviewed change slips through.</li>
+      <li><strong>Approver out of office:</strong> Assign a reviewer group or secondary approver at each stage so urgent SOP updates never stall when one person is on leave.</li>
+      <li><strong>Multi-space policy libraries:</strong> Apply one consistent workflow across Security, Engineering, and Operations spaces rather than inventing different states in every space.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Why isn't a manual Confluence table enough for ISO 27001 or SOC 2 document approval?</h3>
+        <p>Anyone with edit access can type a name and date into a manual table, and editing the page afterward does not invalidate the old sign-off. Auditors expect an immutable log tied to the exact Confluence page version and UTC timestamp.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What happens when someone edits an already-approved Confluence page?</h3>
+        <p>With ClearApprove's auto-reset on edit rule enabled, any post-approval edit automatically moves the page out of Approved status and triggers a fresh review cycle.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I need to write JSON or markup to configure approval workflows in ClearApprove?</h3>
+        <p>No. ClearApprove uses a zero-JSON visual workflow builder directly inside Confluence Cloud, so space admins can assign workflows across spaces in under a minute.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can ClearApprove track whether employees actually read an approved policy?</h3>
+        <p>Yes. ClearApprove includes versioned read confirmations so you can prove which users acknowledged the latest approved version of a policy or SOP.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where are ClearApprove's approval records stored?</h3>
+        <p>All workflow states, read confirmations, and audit logs stay 100% inside Atlassian Cloud using Forge storage—zero external servers and zero data egress. ClearApprove is €0 (free) up to 10 users with a 30-day free trial.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Automate this Confluence approval template in 60 seconds</h2>
+      <p>ClearApprove runs 100% on Atlassian Forge inside Confluence Cloud with a zero-JSON visual workflow builder, read confirmations, and CSV/JSON audit exports. Free (€0) up to 10 users.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Explore ClearApprove</a>
+        <a class="btn btn-secondary" href="./guides/confluence-iso-27001-audit-trail.html">ISO 27001 & SOC 2 Audit Guide</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./guides/confluence-approval-workflow.html">Zero-JSON Confluence Approval Workflows</a> &middot; <a href="./guides/confluence-iso-27001-audit-trail.html">ISO 27001 & SOC 2 Audit Trail Guide</a> &middot; <a href="./confluence-document-approval-alternative.html">Lightweight Alternative to Legacy Approval Suites</a> &middot; <a href="./docs.html">ClearApprove Setup Documentation</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearApprove &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

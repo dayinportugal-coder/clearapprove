@@ -35,3 +35,4 @@
 - **Do I need to write JSON or scripts to configure ClearApprove?** No. ClearApprove provides a visual workflow builder where space admins define approval stages, reviewers, and expiry rules in clicks.
 - **Is ClearApprove suitable for ISO 27001 and SOC 2 audits?** Yes. Every approval decision, reviewer identity, page version, and timestamp is recorded in an immutable audit log inside Confluence Cloud.
 - **Where is my Confluence approval data stored?** All workflow definitions and audit records stay inside Atlassian Forge storage — nothing is sent to external servers.
+- [Confluence Document Approval Template (SOP & Policy)](https://dayinportugal-coder.github.io/clearapprove/confluence-document-approval-template.html): Ready-to-use Confluence Cloud approval template for SOPs, policies, and specs: approver roles, review cadence, audit log fields, and setup steps.
