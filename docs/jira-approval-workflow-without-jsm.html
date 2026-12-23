@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Approval Workflow Without JSM: Setup Guide</title>
+  <meta name="description" content="Set up approvals in Jira Software without paying for Jira Service Management, plus how to govern linked Confluence specs and SOPs cleanly." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearapprove/jira-approval-workflow-without-jsm.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira Approval Workflow Without JSM: Setup Guide" />
+  <meta property="og:description" content="Set up approvals in Jira Software without paying for Jira Service Management, plus how to govern linked Confluence specs and SOPs cleanly." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearapprove/jira-approval-workflow-without-jsm.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Set Up a Jira Approval Workflow Without Jira Service Management","description":"Set up approvals in Jira Software without paying for Jira Service Management, plus how to govern linked Confluence specs and SOPs cleanly.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearapprove/jira-approval-workflow-without-jsm.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I add approvals to Jira Software without buying Jira Service Management?","acceptedAnswer":{"@type":"Answer","text":"Yes. In company-managed Jira Software projects, you can add an Awaiting Approval status, create an Approver custom field, restrict the Approve transition with a workflow condition, and notify approvers via Jira Automation."}},{"@type":"Question","name":"Does ClearApprove run inside Jira or Confluence?","acceptedAnswer":{"@type":"Answer","text":"ClearApprove is a 100% Runs on Atlassian app for Confluence Cloud. Many Jira Software teams link their Jira epics or change tickets to Confluence specs, SOPs, and policies, and use ClearApprove to run multi-stage approvals and compliance tracking on those Confluence documents without JSM."}},{"@type":"Question","name":"Does ClearApprove require editing JSON workflow files?","acceptedAnswer":{"@type":"Answer","text":"No. ClearApprove uses a Zero-JSON Visual Workflow Builder with three preloaded templates (ISO 27001 / SOC 2 Policy Approval, Standard Operating Procedure, and Lightweight Team Sign-Off) and one-click multi-space assignment."}},{"@type":"Question","name":"What happens if someone edits an approved Confluence document?","acceptedAnswer":{"@type":"Answer","text":"When Auto-Reset on Page Edit is enabled in ClearApprove, any edit to an approved page automatically transitions its status to OUTDATED while preserving the previously approved version number in the audit trail."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearApprove","item":"https://dayinportugal-coder.github.io/clearapprove/"},{"@type":"ListItem","position":3,"name":"How to Set Up a Jira Approval Workflow Without Jira Service Management","item":"https://dayinportugal-coder.github.io/clearapprove/jira-approval-workflow-without-jsm.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">CA</span>
+        <span>ClearApprove</span>
+        <span class="brand-sub">/ Confluence Cloud Approvals</span>
+      </a>
+      <nav class="site-nav" aria-label="ClearApprove navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">ClearApprove</a> &rsaquo;
+      <span>Guide</span>
+    </nav>
+
+    <p class="eyebrow">Atlassian Workflow Guide</p>
+    <h1>How to Set Up a Jira Approval Workflow Without Jira Service Management</h1>
+    <p class="lead">Built-in approval buttons in Jira only ship with Jira Service Management (JSM). If your engineering or ops team runs on Jira Software—and documents specs or change plans in Confluence—you can enforce real approvals without buying JSM agent seats.</p>
+    <p class="meta">Updated 2026-12-23 &middot; 6 min read &middot; By Pedro Carvalho</p>
+
+
+    <h2>Why Jira Software Does Not Have a Native Approval Step</h2>
+    <p>In Jira Service Management, workflow statuses include a checkbox called <em>Include approval step</em> that emails designated approvers and adds Approve/Decline buttons to the issue. Jira Software projects do not include that feature. Buying JSM licenses solely to add sign-offs to engineering changes, release requests, or internal ops tickets is rarely justified.</p>
+
+    <h2>Step-by-Step: Native Jira Software Approval Workaround</h2>
+    <p>For lightweight ticket-level sign-offs inside Jira Software (company-managed projects), you can build an approval gate using standard workflow conditions:</p>
+    <ol>
+      <li><strong>Add an "Awaiting Approval" status:</strong> Open <em>Project Settings &rarr; Workflows</em> and insert an <strong>Awaiting Approval</strong> status between <em>In Review</em> and <em>Approved</em> (or <em>Ready for Release</em>).</li>
+      <li><strong>Create an "Approver" user picker field:</strong> Under <em>Jira Settings &rarr; Issues &rarr; Custom fields</em>, create a single-user or multi-user picker named <em>Approver</em> and add it to the project screens.</li>
+      <li><strong>Restrict the "Approve" transition:</strong> On the <em>Awaiting Approval &rarr; Approved</em> transition, add a <strong>User Is In Custom Field</strong> condition pointing to your <em>Approver</em> field (or a <strong>User Is In Project Role</strong> condition for a fixed CAB/Lead group).</li>
+      <li><strong>Add a "Reject / Request Changes" transition:</strong> Route rejected issues back to <em>In Progress</em> and add a transition screen requiring a comment so the reason is recorded.</li>
+      <li><strong>Notify approvers with Jira Automation:</strong> Create a rule triggered on <em>Issue transitioned to Awaiting Approval</em> that sends an email or Slack message to the user in the <em>Approver</em> field.</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Where ticket-only workarounds fall short:</strong> Jira workflow conditions handle a single status transition well, but they break down when the thing being approved is a living specification, SOP, security policy, or release runbook in Confluence. Editing a Jira description after approval does not automatically invalidate the sign-off, and Jira Software has no concept of versioned read confirmations or 90/180/365-day review expiry.
+    </div>
+
+    <h2>Ticket Sign-Off vs. Document Approval in Confluence</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Native Jira Software Workaround</th>
+            <th>Linked Confluence Page + ClearApprove</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>No JSM licenses required</td>
+            <td>Yes</td>
+            <td>Yes (runs directly on Confluence Cloud)</td>
+          </tr>
+          <tr>
+            <td>Multi-stage sequential sign-off</td>
+            <td>Requires extra statuses per stage</td>
+            <td>Visual Workflow Builder with sequential stages &amp; minimum approvals per stage</td>
+          </tr>
+          <tr>
+            <td>Auto-reset if content changes after approval</td>
+            <td>Not supported natively</td>
+            <td>Auto-Reset on Page Edit flags status as <code>OUTDATED</code> while keeping history</td>
+          </tr>
+          <tr>
+            <td>Scheduled re-approval (90 / 180 / 365 days)</td>
+            <td>Manual reminders</td>
+            <td>Daily Forge scheduled trigger flags expired pages automatically</td>
+          </tr>
+          <tr>
+            <td>Read confirmations &amp; ISO 27001 / SOC 2 export</td>
+            <td>Not available</td>
+            <td>Versioned read confirmations + 1-click CSV &amp; JSON audit bundle</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Troubleshooting Common Jira Approval Setup Issues</h2>
+    <ul>
+      <li><strong>Team-managed project has no custom-field condition:</strong> Team-managed Jira Software workflows only support basic rule restrictions ("Restrict to specific people/roles"). If you need dynamic per-ticket approvers, either use a company-managed project or move the approval to the linked Confluence specification.</li>
+      <li><strong>Self-approvals slipping through:</strong> Native Jira Software does not block the Assignee or Reporter from approving their own ticket if they belong to the Approver role. Separate the Approver role from regular developers, or enforce peer review on the linked Confluence document.</li>
+      <li><strong>Approvals silently invalidated by edits:</strong> Lock down edit permissions on approved Jira fields, or store the authoritative SOP/spec in Confluence with Auto-Reset on Page Edit enabled.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Can I add approvals to Jira Software without buying Jira Service Management?</h3>
+        <p>Yes. In company-managed Jira Software projects, you can add an Awaiting Approval status, create an Approver custom field, restrict the Approve transition with a workflow condition, and notify approvers via Jira Automation.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does ClearApprove run inside Jira or Confluence?</h3>
+        <p>ClearApprove is a 100% Runs on Atlassian app for Confluence Cloud. Many Jira Software teams link their Jira epics or change tickets to Confluence specs, SOPs, and policies, and use ClearApprove to run multi-stage approvals and compliance tracking on those Confluence documents without JSM.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does ClearApprove require editing JSON workflow files?</h3>
+        <p>No. ClearApprove uses a Zero-JSON Visual Workflow Builder with three preloaded templates (ISO 27001 / SOC 2 Policy Approval, Standard Operating Procedure, and Lightweight Team Sign-Off) and one-click multi-space assignment.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What happens if someone edits an approved Confluence document?</h3>
+        <p>When Auto-Reset on Page Edit is enabled in ClearApprove, any edit to an approved page automatically transitions its status to OUTDATED while preserving the previously approved version number in the audit trail.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Governing specs, SOPs, or change docs in Confluence?</h2>
+      <p>Pair your Jira Software workflow with ClearApprove for Confluence Cloud: visual multi-stage approvals, auto-reset on edit, read confirmations, and ISO 27001 / SOC 2 audit exports—100% Runs on Atlassian.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">Explore ClearApprove</a>
+        <a class="btn btn-secondary" href="./docs.html">Read Setup Docs</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./jira-approval-audit-trail-guide.html">Keeping a Clear Approval Audit Trail in Jira & Confluence</a> &middot; <a href="./index.html">ClearApprove Overview</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearApprove &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

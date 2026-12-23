@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jira Approval Audit Trail & Compliance Guide</title>
+  <meta name="description" content="Fix approval audit trail gaps in Jira Software for ISO 27001 and SOC 2 audits, and export tamper-evident document sign-offs from Confluence." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearapprove/jira-approval-audit-trail-guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Jira Approval Audit Trail & Compliance Guide" />
+  <meta property="og:description" content="Fix approval audit trail gaps in Jira Software for ISO 27001 and SOC 2 audits, and export tamper-evident document sign-offs from Confluence." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearapprove/jira-approval-audit-trail-guide.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Keeping a Clear Approval Audit Trail in Jira Software (and Linked Confluence Docs)","description":"Fix approval audit trail gaps in Jira Software for ISO 27001 and SOC 2 audits, and export tamper-evident document sign-offs from Confluence.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearapprove/jira-approval-audit-trail-guide.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a Jira comment enough for an ISO 27001 or SOC 2 approval audit?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Auditors look for a controlled workflow transition with role restrictions, timestamps, and proof that the approved content was not silently modified afterwards."}},{"@type":"Question","name":"How does ClearApprove export evidence for auditors?","acceptedAnswer":{"@type":"Answer","text":"From Confluence Settings > ClearApprove, admins can generate an Audit Log CSV, a Compliance Report CSV, or a structured ISO 27001 / SOC 2 JSON bundle in one click."}},{"@type":"Question","name":"Does ClearApprove store our Confluence data on external servers?","acceptedAnswer":{"@type":"Answer","text":"No. ClearApprove is built 100% on Atlassian Forge (Runs on Atlassian), so all workflow state and audit data stay inside your Atlassian Cloud environment."}},{"@type":"Question","name":"Can different Confluence spaces use different approval workflows?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can assign a global default workflow across all spaces in one click and apply Space-Level Overrides under Space Settings > ClearApprove for teams that need stricter or lighter sign-offs."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearApprove","item":"https://dayinportugal-coder.github.io/clearapprove/"},{"@type":"ListItem","position":3,"name":"Keeping a Clear Approval Audit Trail in Jira Software (and Linked Confluence Docs)","item":"https://dayinportugal-coder.github.io/clearapprove/jira-approval-audit-trail-guide.html"}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">CA</span>
+        <span>ClearApprove</span>
+        <span class="brand-sub">/ Confluence Cloud Approvals</span>
+      </a>
+      <nav class="site-nav" aria-label="ClearApprove navigation">
+        <a href="./index.html">Overview</a>
+        <a href="./docs.html">Docs</a>
+        <a href="./guides/index.html">Guides</a>
+        <a href="https://dayinportugal-coder.github.io/">All Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">All Apps</a> &rsaquo;
+      <a href="./index.html">ClearApprove</a> &rsaquo;
+      <span>Guide</span>
+    </nav>
+
+    <p class="eyebrow">Compliance & Troubleshooting Guide</p>
+    <h1>Keeping a Clear Approval Audit Trail in Jira Software (and Linked Confluence Docs)</h1>
+    <p class="lead">When an ISO 27001 or SOC 2 auditor asks for proof that every production change or policy update was approved before release, scattered Jira comments will not pass. Here is how to close the audit trail gaps.</p>
+    <p class="meta">Updated 2026-12-23 &middot; 6 min read &middot; By Pedro Carvalho</p>
+
+
+    <h2>Why Jira Comments Fail Compliance Audits</h2>
+    <p>Teams often start with an informal rule: "Have a lead write <em>LGTM / Approved</em> in the Jira comments." During an audit, that approach fails for four concrete reasons:</p>
+    <ul>
+      <li><strong>Comments are editable and deletable</strong> depending on project permissions, making them weak evidence of who approved what and when.</li>
+      <li><strong>No version binding:</strong> A comment does not prove whether the description or attached spec was edited <em>after</em> the lead wrote "Approved".</li>
+      <li><strong>Hard to export at scale:</strong> Jira's standard CSV export does not cleanly isolate "Approver, Approval Timestamp, Approved Version, and Rejection Reason" across hundreds of tickets.</li>
+      <li><strong>No separation of duties check:</strong> Auditors routinely ask for evidence that the author did not approve their own work.</li>
+    </ul>
+
+    <h2>Hardening Your Jira Software Approval Trail</h2>
+    <p>If your sign-offs happen on Jira Software issues, tighten the trail with four configuration steps:</p>
+    <ol>
+      <li><strong>Use a dedicated workflow transition, never a comment:</strong> Transitioning <em>Awaiting Approval &rarr; Approved</em> writes an immutable entry in Jira's native issue history (who transitioned it and the exact UTC timestamp).</li>
+      <li><strong>Stamp approval metadata via Automation:</strong> Add read-only custom fields (<em>Approved By</em>, <em>Approved At</em>) and populate them with a Jira Automation rule on the approval transition so they appear in JQL queries and CSV exports.</li>
+      <li><strong>Restrict edit permissions on Approved issues:</strong> Use workflow properties (<code>jira.issue.editable = false</code>) on the <em>Approved</em> status if your process requires freezing ticket scope after sign-off.</li>
+      <li><strong>Link to version-controlled Confluence pages for specs &amp; policies:</strong> Store detailed SOPs, security policies, and change plans in Confluence Cloud and link the page to the Jira ticket so version history is preserved cleanly.</li>
+    </ol>
+
+    <h2>Closing the Confluence Document Audit Gap with ClearApprove</h2>
+    <p>Even with a clean Jira workflow, auditors will inspect your policies, SOPs, runbooks, and release documentation in Confluence Cloud. ClearApprove adds structured document control directly inside Confluence:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Audit Question</th>
+            <th>Manual Confluence / Jira Comments</th>
+            <th>ClearApprove for Confluence Cloud</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"Which exact version was approved?"</td>
+            <td>Manual cross-check of page history timestamps</td>
+            <td>Approved version number recorded in the audit trail; edits auto-flag <code>OUTDATED</code></td>
+          </tr>
+          <tr>
+            <td>"Are any policies overdue for annual review?"</td>
+            <td>Spreadsheet tracker</td>
+            <td>90 / 180 / 365-day expiry cycle with daily Forge check + Compliance Dashboard</td>
+          </tr>
+          <tr>
+            <td>"Did staff confirm reading the updated policy?"</td>
+            <td>Email replies or forms</td>
+            <td>Built-in versioned Read Confirmations per user</td>
+          </tr>
+          <tr>
+            <td>"Export evidence for the auditor today"</td>
+            <td>Hours of screenshots</td>
+            <td>1-click Audit Log CSV, Compliance Report CSV, or ISO 27001 / SOC 2 JSON bundle</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Troubleshooting Audit Export Problems</h2>
+    <ul>
+      <li><strong>Missing historical approvers after a user leaves:</strong> Never delete Atlassian accounts; deactivate them so Jira history and Confluence audit logs retain the approver's identity.</li>
+      <li><strong>Unassigned spaces slipping out of scope:</strong> In ClearApprove, open <em>Confluence Settings &rarr; ClearApprove &rarr; Multi-Space Assignment</em> and click <strong>Assign to All Spaces</strong> (with Space-Level Overrides where needed) so new spaces are never left ungoverned.</li>
+      <li><strong>Stale approvals on frequently edited runbooks:</strong> Enable <em>Auto-Reset on Page Edit</em> in your ClearApprove workflow template so the Compliance Dashboard immediately surfaces any approved document that was modified.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Is a Jira comment enough for an ISO 27001 or SOC 2 approval audit?</h3>
+        <p>Usually not. Auditors look for a controlled workflow transition with role restrictions, timestamps, and proof that the approved content was not silently modified afterwards.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does ClearApprove export evidence for auditors?</h3>
+        <p>From Confluence Settings > ClearApprove, admins can generate an Audit Log CSV, a Compliance Report CSV, or a structured ISO 27001 / SOC 2 JSON bundle in one click.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does ClearApprove store our Confluence data on external servers?</h3>
+        <p>No. ClearApprove is built 100% on Atlassian Forge (Runs on Atlassian), so all workflow state and audit data stay inside your Atlassian Cloud environment.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can different Confluence spaces use different approval workflows?</h3>
+        <p>Yes. You can assign a global default workflow across all spaces in one click and apply Space-Level Overrides under Space Settings > ClearApprove for teams that need stricter or lighter sign-offs.</p>
+      </div>
+
+    <section class="cta-box">
+      <h2>Make Confluence document audits a one-click export</h2>
+      <p>Set up visual multi-stage approvals, versioned read confirmations, and ISO 27001 / SOC 2 audit exports in Confluence Cloud in under 3 minutes—with zero JSON.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="./index.html">See ClearApprove Overview</a>
+        <a class="btn btn-secondary" href="./jira-approval-workflow-without-jsm.html">Read Jira Approval Setup Guide</a>
+      </div>
+    </section>
+
+    <section style="margin-top:32px; padding-top:20px; border-top:1px solid var(--border);">
+      <p><strong>Related reading:</strong> <a href="./jira-approval-workflow-without-jsm.html">How to Set Up a Jira Approval Workflow Without JSM</a> &middot; <a href="./index.html">ClearApprove Overview</a> &middot; <a href="https://dayinportugal-coder.github.io/">All Day in Portugal B2B Apps</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearApprove &middot; Published by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://dayinportugal-coder.github.io/">App Hub</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
