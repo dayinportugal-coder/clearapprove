@@ -13,10 +13,10 @@
     "verify": "npm run typecheck && npm run test"
   },
   "dependencies": {
-    "@forge/api": "^6.1.0",
+    "@forge/api": "^8.6.1",
     "@forge/bridge": "^4.5.0",
-    "@forge/kvs": "^1.0.0",
-    "@forge/react": "^11.2.0",
+    "@forge/kvs": "^2.1.5",
+    "@forge/react": "^12.6.2",
     "@forge/resolver": "^1.6.10",
     "react": "^18.3.1"
   },
@@ -24,6 +24,9 @@
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.12",
     "typescript": "^5.7.2",
-    "vitest": "^3.0.0"
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "prosemirror-view": "^1.42.3"
   }
 }

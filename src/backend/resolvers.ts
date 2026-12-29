@@ -27,12 +27,42 @@ import {
   saveSpaceAssignments,
 } from "./storage";
 import {
+  canViewStoredEntry,
   getCurrentUser,
   getPageMetadata,
+  getVisiblePages,
+  getVisibleSpacesByKey,
   listConfluenceSpaces,
 } from "./confluenceClient";
+import type { AuditLogEntry, PageApprovalRecord } from "../core/types";
 
 const resolver = new Resolver();
+
+function filterAssignments(
+  assignments: Record<string, SpaceAssignment>,
+  visibleSpaces: Set<string>
+): Record<string, SpaceAssignment> {
+  return Object.fromEntries(
+    Object.entries(assignments).filter(([key]) => visibleSpaces.has(key))
+  );
+}
+
+async function filterVisibleData(
+  records: PageApprovalRecord[],
+  auditLog: AuditLogEntry[],
+  extraSpaceKeys: string[] = []
+) {
+  const entries = [...records, ...auditLog];
+  const visibility = await getVisiblePages(
+    entries.map((entry) => entry.pageId),
+    [...extraSpaceKeys, ...entries.map((entry) => entry.spaceKey)]
+  );
+  return {
+    records: records.filter((record) => canViewStoredEntry(visibility, record)),
+    auditLog: auditLog.filter((entry) => canViewStoredEntry(visibility, entry)),
+    visibleSpaces: visibility.spaceKeys,
+  };
+}
 
 resolver.define("getGlobalDashboard", async () => {
   const nowIso = new Date().toISOString();
@@ -44,15 +74,16 @@ resolver.define("getGlobalDashboard", async () => {
     getAuditLog(),
   ]);
 
-  const summary = computeComplianceSummary(records, nowIso, 30);
+  const visible = await filterVisibleData(records, auditLog, Object.keys(assignments));
+  const summary = computeComplianceSummary(visible.records, nowIso, 30);
 
   return {
     config,
-    assignments,
+    assignments: filterAssignments(assignments, visible.visibleSpaces),
     spaces,
-    records,
+    records: visible.records,
     summary,
-    auditLog: auditLog.slice(0, 100),
+    auditLog: visible.auditLog.slice(0, 100),
   };
 });
 
@@ -161,15 +192,20 @@ resolver.define("assignWorkflowToSpaces", async ({ payload }) => {
   }
 
   await saveSpaceAssignments(nextAssignments);
+  const visibleSpaces = await getVisibleSpacesByKey(Object.keys(nextAssignments));
   return {
     ok: true,
     assignedCount: applyToAllSpaces ? spaces.length : (spaceKeys?.length ?? 0),
-    assignments: nextAssignments,
+    assignments: filterAssignments(nextAssignments, visibleSpaces),
   };
 });
 
 resolver.define("getSpaceConfig", async ({ payload }) => {
   const { spaceKey } = payload as { spaceKey: string };
+  const visibleSpaces = await getVisibleSpacesByKey([spaceKey]);
+  if (!visibleSpaces.has(spaceKey)) {
+    throw new Error("This space is unavailable or you do not have permission to view it.");
+  }
   const [config, assignments, records] = await Promise.all([
     getGlobalConfig(),
     getSpaceAssignments(),
@@ -182,15 +218,20 @@ resolver.define("getSpaceConfig", async ({ payload }) => {
     config.defaultWorkflowId,
     config.templates
   );
-  const spaceRecords = records.filter((r) => r.spaceKey === spaceKey);
+  const visible = await filterVisibleData(
+    records.filter((r) => r.spaceKey === spaceKey),
+    []
+  );
 
   return {
     spaceKey,
-    assignment: assignments[spaceKey] ?? null,
+    assignment: Object.prototype.hasOwnProperty.call(assignments, spaceKey)
+      ? assignments[spaceKey]
+      : null,
     activeTemplate,
     templates: config.templates,
     globalDefaultWorkflowId: config.defaultWorkflowId,
-    records: spaceRecords,
+    records: visible.records,
   };
 });
 
@@ -202,6 +243,10 @@ resolver.define("saveSpaceOverride", async ({ payload }) => {
     inheritGlobalDefault: boolean;
   };
 
+  const visibleSpaces = await getVisibleSpacesByKey([spaceKey]);
+  if (!visibleSpaces.has(spaceKey)) {
+    throw new Error("This space is unavailable or you do not have permission to view it.");
+  }
   const assignments = await getSpaceAssignments();
   assignments[spaceKey] = {
     spaceKey,
@@ -216,8 +261,11 @@ resolver.define("saveSpaceOverride", async ({ payload }) => {
 
 async function loadOrInitializePageContext(pageId: string) {
   const nowIso = new Date().toISOString();
-  const [meta, config, assignments, existingRecord, actor, auditLog] = await Promise.all([
-    getPageMetadata(pageId),
+  const meta = await getPageMetadata(pageId);
+  if (!meta) {
+    throw new Error("This page is unavailable or you do not have permission to view it.");
+  }
+  const [config, assignments, existingRecord, actor, auditLog] = await Promise.all([
     getGlobalConfig(),
     getSpaceAssignments(),
     getPageRecord(pageId),
@@ -225,9 +273,19 @@ async function loadOrInitializePageContext(pageId: string) {
     getAuditLog(),
   ]);
 
-  const spaceKey = meta?.spaceKey ?? existingRecord?.spaceKey ?? "UNKNOWN";
-  const pageTitle = meta?.title ?? existingRecord?.pageTitle ?? `Page ${pageId}`;
-  const currentVersion = meta?.version ?? existingRecord?.currentVersion ?? 1;
+  const spaceKey = meta.spaceKey;
+  const pageTitle = meta.title;
+  const currentVersion = meta.version;
+  const historicalSpaces = [
+    ...(existingRecord ? [existingRecord.spaceKey] : []),
+    ...auditLog.filter((e) => e.pageId === pageId).map((e) => e.spaceKey),
+  ].filter((key) => key !== spaceKey);
+  const visibleHistoricalSpaces = await getVisibleSpacesByKey(historicalSpaces);
+  const canViewHistory = (key: string) =>
+    key === spaceKey || visibleHistoricalSpaces.has(key);
+  if (existingRecord && !canViewHistory(existingRecord.spaceKey)) {
+    throw new Error("This page is unavailable or you do not have permission to view it.");
+  }
 
   const template = resolveSpaceWorkflow(
     spaceKey,
@@ -248,9 +306,14 @@ async function loadOrInitializePageContext(pageId: string) {
     });
 
   // Keep title/version synced and check expiry lazily on view as well
-  if (record.pageTitle !== pageTitle || record.currentVersion < currentVersion) {
+  if (
+    record.pageTitle !== pageTitle ||
+    record.currentVersion < currentVersion ||
+    record.spaceKey !== spaceKey
+  ) {
     record = {
       ...record,
+      spaceKey,
       pageTitle,
       currentVersion: Math.max(record.currentVersion, currentVersion),
     };
@@ -262,7 +325,9 @@ async function loadOrInitializePageContext(pageId: string) {
     await appendAuditEntry(expiryCheck.auditEntry);
   }
 
-  const pageAudit = auditLog.filter((e) => e.pageId === pageId).slice(0, 50);
+  const pageAudit = auditLog
+    .filter((e) => e.pageId === pageId && canViewHistory(e.spaceKey))
+    .slice(0, 50);
 
   return { record, template, actor, pageAudit, nowIso };
 }
@@ -361,7 +426,8 @@ resolver.define("exportComplianceData", async ({ payload }) => {
     format: "audit-csv" | "compliance-csv" | "json";
   };
   const nowIso = new Date().toISOString();
-  const [records, auditLog] = await Promise.all([getAllPageRecords(), getAuditLog()]);
+  const [allRecords, allAuditLog] = await Promise.all([getAllPageRecords(), getAuditLog()]);
+  const { records, auditLog } = await filterVisibleData(allRecords, allAuditLog);
 
   if (format === "audit-csv") {
     return {
